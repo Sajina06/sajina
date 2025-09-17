@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - Nail Gallery{% endblock %}
+
+{% block content %}
+<section class="pricing-section">
+  <h2>Our Pricing</h2>
+  <p>Check out our premium nail services and their prices.</p>
+
+  <div class="pricing-cards">
+    <div class="pricing-card">
+      <img src="{{ url_for('static', filename='images/cateye-nail.jpg') }}" alt="CatEye Nail" class="pricing-img">
+      <h3>CatEye</h3>
+      <p>Rs 2000</p>
+      <a href="{{ url_for('booking') }}" class="btn-primary btn-book">Book Now</a>
+      <a href="{{ url_for('service_detail', service_name='cateye-nail') }}" class="btn-secondary">View More</a>
+    </div>
+
+    <div class="pricing-card">
+      <img src="{{ url_for('static', filename='images/bridal-nail.jpg') }}" alt="Bridal Nail" class="pricing-img">
+      <h3>Bridal Nail</h3>
+      <p>Rs 2500</p>
+      <a href="{{ url_for('booking') }}" class="btn-primary btn-book">Book Now</a>
+      <a href="{{ url_for('service_detail', service_name='bridal-nail') }}" class="btn-secondary">View More</a>
+    </div>
+
+    <div class="pricing-card">
+      <img src="{{ url_for('static', filename='images/nail-extensions.jpg') }}" alt="Nail Extensions" class="pricing-img">
+      <h3>Nail Extensions</h3>
+      <p>Rs 2800</p>
+      <a href="{{ url_for('booking') }}" class="btn-primary btn-book">Book Now</a>
+      <a href="{{ url_for('service_detail', service_name='nail-extensions') }}" class="btn-secondary">View More</a>
+    </div>
+
+    <div class="pricing-card">
+      <img src="{{ url_for('static', filename='images/nail-art.jpg') }}" alt="Nail Art & Design" class="pricing-img">
+      <h3>Nail Art & Design</h3>
+      <p>Rs 2000</p>
+      <a href="{{ url_for('booking') }}" class="btn-primary btn-book">Book Now</a>
+      <a href="{{ url_for('service_detail', service_name='nail-art') }}" class="btn-secondary">View More</a>
+    </div>
+
+    <div class="pricing-card">
+      <img src="{{ url_for('static', filename='images/simple-nail.jpg') }}" alt="Simple Nail" class="pricing-img">
+      <h3>Simple Nail</h3>
+      <p>Rs 1500</p>
+      <a href="{{ url_for('booking') }}" class="btn-primary btn-book">Book Now</a>
+      <a href="{{ url_for('service_detail', service_name='simple-nail') }}" class="btn-secondary">View More</a>
+    </div>
+
+    <div class="pricing-card">
+      <img src="{{ url_for('static', filename='images/party-nail.jpg') }}" alt="Party Nail" class="pricing-img">
+      <h3>Party Nail</h3>
+      <p>Rs 2300</p>
+      <a href="{{ url_for('booking') }}" class="btn-primary btn-book">Book Now</a>
+      <a href="{{ url_for('service_detail', service_name='party-nail') }}" class="btn-secondary">View More</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

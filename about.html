@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Nail Gallery{% endblock %}
+
+{% block content %}
+<div class="about-container">
+  <h2>About Nail Gallery</h2>
+  <p class="about-intro">
+    At <strong>Nail Gallery</strong>, we are passionate about nail art, beauty, and self-care. Our mission is to provide every client with a luxurious, relaxing, and memorable salon experience.
+  </p>
+
+  <!-- About Cards -->
+  <div class="about-cards">
+    <div class="about-card">
+      <img src="{{ url_for('static', filename='images/mission.jpg') }}" alt="Our Mission">
+      <h3>Our Mission</h3>
+      <p>We aim to make every visit a pampering experience, combining creativity, precision, and hygiene to create stunning nail designs.</p>
+    </div>
+    <div class="about-card">
+      <img src="{{ url_for('static', filename='images/team.jpg') }}" alt="Our Team">
+      <h3>Our Team</h3>
+      <p>Our certified nail technicians are skilled in the latest nail trends, from classic manicures to intricate nail art designs, ensuring exceptional service every time.</p>
+    </div>
+    <div class="about-card">
+      <img src="{{ url_for('static', filename='images/values.jpg') }}" alt="Our Values">
+      <h3>Our Values</h3>
+      <p>We prioritize customer satisfaction, hygiene, and innovation. At Nail Gallery, your comfort and style are our top priorities.</p>
+    </div>
+  </div>
+
+  <!-- Closing Footer -->
+  <p class="about-footer">
+    Whether you’re looking for  a creative nail art session, <strong>Nail Gallery</strong> is your go-to destination for beauty and relaxation.
+  </p>
+</div>
+{% endblock %}

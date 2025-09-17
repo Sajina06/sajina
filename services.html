@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Services - Nail Gallery{% endblock %}
+
+{% block content %}
+<div class="services-container">
+  <h2>Our Premium Services</h2>
+  <p class="services-intro">
+    At <strong>Nail Gallery</strong>, we specialize in advanced nail techniques and creative designs to make your nails truly stand out.
+  </p>
+
+  <div class="services-cards">
+    <!-- Service 1 -->
+    <div class="service-card">
+      <img src="{{ url_for('static', filename='images/nail-extensions.jpg') }}" alt="Nail Extensions">
+      <div class="service-content">
+        <h3>Nail Extensions</h3>
+        <p>Enhance the length and shape of your natural nails with our professional nail extension services.</p>
+        <div class="service-hidden">
+          <p>✨ Choose from acrylic, gel, or hybrid extensions.<br>
+             ✨ Long-lasting, durable, and natural-looking.<br>
+             ✨ Customized to match your lifestyle and style.</p>
+        </div>
+        <button class="btn-toggle">View More</button>
+      </div>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-card">
+      <img src="{{ url_for('static', filename='images/nail-art.jpg') }}" alt="Nail Art & Design">
+      <div class="service-content">
+        <h3>Nail Art & Design</h3>
+        <p>From minimalistic elegance to intricate patterns, we create stunning designs that reflect your personality.</p>
+        <div class="service-hidden">
+          <p>🎨 Seasonal & trendy designs.<br>
+             🎨 Hand-painted art and 3D embellishments.<br>
+             🎨 Perfect for parties, weddings, or daily chic looks.</p>
+        </div>
+        <button class="btn-toggle">View More</button>
+      </div>
+    </div>
+    
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Payment - Nail Gallery{% endblock %}
+
+{% block content %}
+<section class="payment-section">
+  <h2>Choose Payment Method</h2>
+  <p>Please select your preferred payment option to confirm your booking.</p>
+
+  <form method="POST" class="payment-form">
+
+    <!-- Service Info -->
+    <div class="form-group service-info">
+      <label>Service:</label>
+      <input type="text" value="{{ service }}" readonly>
+      <input type="hidden" name="service" value="{{ service }}">
+    </div>
+
+    <!-- Payment Options -->
+    <div class="form-group">
+      <label for="payment-method">Select Payment Method:</label>
+      <select id="payment-method" name="payment-method" required>
+        <option value="" disabled selected>-- Choose Option --</option>
+        <option value="online">Online Payment (eSewa / Khalti / Mobile Banking)</option>
+        <option value="cash">Cash on Hand (Pay at Salon)</option>
+      </select>
+    </div>
+
+    <!-- Total Amount -->
+    <div class="form-group total-amount">
+      <label>Total Amount:</label>
+      <input type="text" value="Rs. {{ amount }}" readonly>
+      <input type="hidden" name="amount" value="{{ amount }}">
+    </div>
+
+    <!-- Hidden Booking ID -->
+    <input type="hidden" name="booking_id" value="{{ booking_id }}">
+
+    <!-- Submit -->
+    <button type="submit" class="btn-submit">Confirm Payment</button>
+  </form>
+
+  <!-- Online Payment Icons -->
+  <div class="wallet-section">
+    <p class="wallet-title">Available Online Options:</p>
+    <div class="wallet-icons">
+      <img src="{{ url_for('static', filename='images/esewa.png') }}" alt="eSewa">
+      <img src="{{ url_for('static', filename='images/khalti.png') }}" alt="Khalti">
+      <img src="{{ url_for('static', filename='images/mobile-banking.png') }}" alt="Mobile Banking">
+    </div>
+  </div>
+
+  <div class="secure-info">
+    <i class="fas fa-lock"></i> Your booking is safe & secure
+  </div>
+</section>
+{% endblock %}

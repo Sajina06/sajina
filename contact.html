@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Nail Gallery{% endblock %}
+
+{% block content %}
+<div class="contact-wrapper">
+  <!-- Left: Contact Form -->
+  <div class="contact-container">
+    <h2>Get in Touch</h2>
+    <p class="contact-intro">
+      Have questions, feedback, or want to know more about our nail services?  
+      Fill out the form below and we’ll get back to you promptly.
+    </p>
+
+    <form method="POST" class="contact-form">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+  </div>
+
+  <!-- Right: Contact Info Card -->
+  <div class="contact-info">
+    <h3>Contact Information</h3>
+    <div class="info-item">
+      <span class="icon">📍</span>
+      <span class="info-text">
+        <strong>Address:</strong><br>
+        Chitwan,Nepal
+      </span>
+    </div>
+
+    <div class="info-item">
+      <span class="icon">📞</span>
+      <span class="info-text">
+        <strong>Phone:</strong><br>
+        9800000000
+      </span>
+    </div>
+
+    <div class="info-item">
+      <span class="icon">📧</span>
+      <span class="info-text">
+        <strong>Email:</strong><br>
+        nailgallery@gmail.com
+      </span>
+    </div>
+
+    <div class="info-item">
+      <span class="icon">🕒</span>
+      <span class="info-text">
+        <strong>Opening Hours:</strong><br>
+        Mon – Sat: 9:00 AM – 7:00 PM<br>
+        Sunday: Closed
+      </span>
+    </div>
+  </div>
+</div>
+{% endblock %}

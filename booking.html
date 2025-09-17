@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Booking - Nail Gallery{% endblock %}
+
+{% block content %}
+<div class="booking-container">
+  <h2>Book an Appointment</h2>
+  <p class="booking-intro">Reserve your slot with our expert nail artists. Fill out the form below to schedule your appointment.</p>
+
+  <form method="POST" class="booking-form">
+    <div class="form-group">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Your Email" required>
+    </div>
+    <div class="form-group">
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+    </div>
+    
+
+    <div class="form-group">
+      <label for="service">Service:</label>
+      <select id="service" name="service" required>
+        <option value="" disabled selected>Select a Service</option>
+        {% for service, price in service_prices.items() %}
+        <option value="{{ service }}">{{ service.title() }} - Rs{{ price }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Date:</label>
+      <input type="date" id="date" name="date" value="{{ date }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="time">Available Time Slots:</label>
+      <select id="time" name="time" required>
+        {% for slot in slots_status %}
+          {% if slot.booked %}
+            <option value="{{ slot.time }}" disabled>{{ slot.time }} (Booked)</option>
+          {% else %}
+            <option value="{{ slot.time }}">{{ slot.time }} (Available)</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn-submit">Book Now</button>
+  </form>
+</div>
+{% endblock %}

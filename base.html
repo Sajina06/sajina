@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Nail Gallery{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Font Awesome for Social Media Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const buttons = document.querySelectorAll(".btn-toggle");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", function() {
+        const hidden = this.previousElementSibling;
+        if (hidden.style.display === "block") {
+          hidden.style.display = "none";
+          this.textContent = "View More";
+        } else {
+          hidden.style.display = "block";
+          this.textContent = "View Less";
+        }
+      });
+    });
+  });
+</script>
+</head>
+
+
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Nail Gallery</h1>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <ul>
+        {% if session.get('user_id') %}
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About</a></li>
+          <li><a href="{{ url_for('services') }}">Services</a></li>
+          <li><a href="{{ url_for('pricing') }}">Pricing</a></li>
+          <li><a href="{{ url_for('booking') }}">Booking</a></li>
+          <li><a href="{{ url_for('payment') }}">Payment</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          <li><a href="{{ url_for('logout') }}">Logout ({{ session['user_name'] }})</a></li>
+        {% else %}
+          <li><a href="{{ url_for('login') }}">Login</a></li>
+          <li><a href="{{ url_for('register') }}">Register</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <p class="flash {{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>Nail Gallery</h3>
+        <p>At Nail Gallery, we believe beauty is in the details. Our expert team provides elegant nail extensions and art that let you shine with confidence.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>Email: nailgallery@gmail.com</p>
+        <p>Phone: 9800000000</p>
+        <p>Location: Chitwan, Nepal</p>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Nail Gallery. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Nail Gallery{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-text">
+    <h2>Welcome to Nail Gallery</h2>
+    <p>Indulge in luxurious nail care and artistic designs. Our expert team provides personalized treatments to ensure every client leaves with perfect nails and a radiant smile.</p>
+    <a href="{{ url_for('booking') }}" class="btn-primary">Book an Appointment</a>
+  </div>
+  <div class="hero-image">
+    <img src="{{ url_for('static', filename='images/nail-hero.jpg') }}" alt="Nail Art Design">
+  </div>
+</section>
+
+<!-- Featured Services -->
+<section class="services-preview">
+  <h2>Our Featured Services</h2>
+  <div class="service-cards">
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/nail-extensions.jpg') }}" alt="Nail Extensions">
+      <h3>Nail Extensions</h3>
+      <p>Enhance your nails with high-quality extensions that last and impress.</p>
+      <a href="{{ url_for('service_detail', service_name='nail-extensions') }}" class="btn-secondary">View Details</a>
+      <a href="{{ url_for('booking') }}" class="btn-book">Book Now</a>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/nail-art.jpg') }}" alt="Nail Art Design">
+      <h3>Nail Art & Design</h3>
+      <p>Express your personality with our talented artists.</p>
+      <a href="{{ url_for('service_detail', service_name='nail-art') }}" class="btn-secondary">View Details</a>
+      <a href="{{ url_for('booking') }}" class="btn-book">Book Now</a>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/bridal-nail.jpg') }}" alt="Bridal Nail">
+      <h3>Bridal Nail</h3>
+      <p>Relax and rejuvenate with our professional treatments.</p>
+      <a href="{{ url_for('service_detail', service_name='bridal-nail') }}" class="btn-secondary">View Details</a>
+      <a href="{{ url_for('booking') }}" class="btn-book">Book Now</a>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/party-nail.jpg') }}" alt="Party Nail">
+      <h3>Party Nail</h3>
+      <p>Pamper your nail with our luxurious services for soft and healthy nails.</p>
+      <a href="{{ url_for('service_detail', service_name='party-nail') }}" class="btn-secondary">View Details</a>
+      <a href="{{ url_for('booking') }}" class="btn-book">Book Now</a>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/simple-nail.jpg') }}" alt="Simple Nail">
+      <h3>Simple Nail</h3>
+      <p>Sometimes one nail is all it takes to transform your whole look.</p>
+      <a href="{{ url_for('service_detail', service_name='simple-nail') }}" class="btn-secondary">View Details</a>
+      <a href="{{ url_for('booking') }}" class="btn-book">Book Now</a>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/cateye-nail.jpg') }}" alt="CatEye Nail">
+      <h3>CatEye Nail</h3>
+      <p>Magnetic Shimmer that creates a mysterious cateye effect .</p>
+      <a href="{{ url_for('service_detail', service_name='cateye-nail') }}" class="btn-secondary">View Details</a>
+      <a href="{{ url_for('booking') }}" class="btn-book">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Preview -->
+<section class="about-preview">
+  <h2>Why Choose Nail Gallery?</h2>
+  <p>We combine creativity, hygiene, and a relaxing atmosphere to provide the ultimate nail care experience. Every client receives personalized attention, ensuring beauty and satisfaction in every detail.</p>
+  <a href="{{ url_for('about') }}" class="btn-secondary">Learn More About Us</a>
+</section>
+
+{% endblock %}

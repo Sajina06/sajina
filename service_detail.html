@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.title }} - Nail Gallery{% endblock %}
+
+{% block content %}
+<section class="service-detail">
+  <h2>{{ service.title }}</h2>
+  <p>{{ service.description }}</p>
+
+  <div class="gallery">
+    {% for img in service.images %}
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename=img) }}" alt="{{ service.title }}">
+      </div>
+    {% endfor %}
+  </div>
+
+  <a href="{{ url_for('booking') }}" class="btn-primary">Book Now</a>
+</section>
+{% endblock %}
